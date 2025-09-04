@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Temperature Converter</title>
+	<style>
+		body {
+			background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+			font-family: 'Segoe UI', Arial, sans-serif;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+			margin: 0;
+		}
+		.container {
+			background: #fff;
+			padding: 2rem 2.5rem;
+			border-radius: 20px;
+			box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+			min-width: 350px;
+			text-align: center;
+		}
+		h2 {
+			color: #3a7bd5;
+			margin-bottom: 1.5rem;
+		}
+		.input-group {
+			margin-bottom: 1.2rem;
+		}
+		input[type="number"] {
+			padding: 0.6rem;
+			border-radius: 8px;
+			border: 1px solid #b2bec3;
+			width: 80%;
+			font-size: 1rem;
+			margin-bottom: 0.5rem;
+		}
+		.unit-select {
+			display: flex;
+			justify-content: center;
+			gap: 1.5rem;
+			margin-bottom: 1.2rem;
+		}
+		.unit-select label {
+			font-size: 1rem;
+			color: #636e72;
+		}
+		button {
+			background: linear-gradient(90deg, #3a7bd5 0%, #00d2ff 100%);
+			color: #fff;
+			border: none;
+			padding: 0.7rem 2rem;
+			border-radius: 8px;
+			font-size: 1.1rem;
+			cursor: pointer;
+			transition: background 0.3s;
+			margin-bottom: 1rem;
+		}
+		button:hover {
+			background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+		}
+		.result {
+			font-size: 1.2rem;
+			color: #0984e3;
+			margin-top: 1rem;
+			min-height: 2rem;
+		}
+		.error {
+			color: #d63031;
+			font-size: 1rem;
+			margin-top: 0.5rem;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h2>Temperature Converter</h2>
+		<div class="input-group">
+			<input type="number" id="tempInput" placeholder="Enter temperature" step="any">
+			<div id="errorMsg" class="error"></div>
+		</div>
+		<div class="unit-select">
+			<label><input type="radio" name="unit" value="C" checked> Celsius (°C)</label>
+			<label><input type="radio" name="unit" value="F"> Fahrenheit (°F)</label>
+		</div>
+		<button id="convertBtn">Convert</button>
+		<div class="result" id="resultArea"></div>
+	</div>
+	<script>
+		const tempInput = document.getElementById('tempInput');
+		const convertBtn = document.getElementById('convertBtn');
+		const resultArea = document.getElementById('resultArea');
+		const errorMsg = document.getElementById('errorMsg');
+
+		function isValidTemperature(value) {
+			if (value === '' || isNaN(value)) return false;
+			return true;
+		}
+
+		convertBtn.addEventListener('click', function() {
+			const tempValue = tempInput.value.trim();
+			const unit = document.querySelector('input[name="unit"]:checked').value;
+			errorMsg.textContent = '';
+			resultArea.textContent = '';
+
+			if (!isValidTemperature(tempValue)) {
+				errorMsg.textContent = 'Please enter a valid number.';
+				return;
+			}
+
+			const tempNum = parseFloat(tempValue);
+			let converted, resultText;
+			if (unit === 'C') {
+				// Celsius to Fahrenheit
+				converted = (tempNum * 9/5) + 32;
+				resultText = `${tempNum}°C = ${converted.toFixed(2)}°F`;
+			} else {
+				// Fahrenheit to Celsius
+				converted = (tempNum - 32) * 5/9;
+				resultText = `${tempNum}°F = ${converted.toFixed(2)}°C`;
+			}
+			resultArea.textContent = resultText;
+		});
+	</script>
+</body>
+</html>

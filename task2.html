@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saurabh | Portfolio</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #f1f1f1;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #00ffcc;
+    }
+
+    nav a {
+      margin-left: 2rem;
+      color: #f1f1f1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+    }
+
+    section {
+      padding: 6rem 10%;
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #aaa;
+    }
+
+    .hero span {
+      color: #00ffcc;
+    }
+
+    /* About */
+    .about {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about h2 {
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: #00ffcc;
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+
+    /* Skills */
+    .skills {
+      text-align: center;
+    }
+
+    .skills h2 {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #00ffcc;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill {
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+      background: #222;
+    }
+
+    .skill h3 {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      color: #f1f1f1;
+    }
+
+    /* Education */
+    .education {
+      text-align: center;
+    }
+
+    .education h2 {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #00ffcc;
+    }
+
+    .education p {
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+
+    /* Projects */
+    .projects {
+      text-align: center;
+    }
+
+    .projects h2 {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #00ffcc;
+    }
+
+    .projects p {
+      color: #aaa;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #00ffcc;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border: 1px solid #00ffcc;
+      border-radius: 6px;
+      color: #00ffcc;
+      transition: all 0.3s ease;
+    }
+
+    .contact a:hover {
+      background: #00ffcc;
+      color: #0d0d0d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #111;
+      color: #777;
+    }
+
+    /* Animations */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    [data-animate].active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Saurabh</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <h2 data-animate>Hello, I'm <span>Saurabh</span></h2>
+    <p data-animate>Full Stack Developer || AI/ML || C++ || SQL</p>
+  </section>
+
+  <section class="about" id="about">
+    <h2 data-animate>About Me</h2>
+    <p data-animate>
+      I'm Saurabh, a passionate Full Stack Developer and AI/ML enthusiast. With expertise spanning from front-end design to back-end architecture, 
+      I enjoy building scalable, efficient, and user-friendly applications. My journey in tech has been driven by curiosity and problem-solving, 
+      from mastering C++ fundamentals to exploring advanced frameworks like React, Next.js, and Node. 
+      Always eager to learn and innovate, I aim to create impactful digital experiences that merge creativity with technology.
+    </p>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2 data-animate>Skills</h2>
+    <div class="skill-grid">
+      <div class="skill"><h3>HTML</h3></div>
+      <div class="skill"><h3>CSS</h3></div>
+      <div class="skill"><h3>JavaScript</h3></div>
+      <div class="skill"><h3>React</h3></div>
+      <div class="skill"><h3>Node.js</h3></div>
+      <div class="skill"><h3>Express</h3></div>
+      <div class="skill"><h3>Next.js</h3></div>
+      <div class="skill"><h3>MongoDB</h3></div>
+      <div class="skill"><h3>MySQL</h3></div>
+      <div class="skill"><h3>Firebase</h3></div>
+      <div class="skill"><h3>Supabase</h3></div>
+      <div class="skill"><h3>Python</h3></div>
+      <div class="skill"><h3>C++</h3></div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 data-animate>Projects</h2>
+    <p data-animate>Coming Soon... 🚀</p>
+  </section>
+
+  <section class="education" id="education">
+    <h2 data-animate>Education</h2>
+    <p data-animate>Currently pursuing B.Tech in Computer Science & Engineering at <br>Noida Institute of Engineering & Technology</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 data-animate>Contact Me</h2>
+    <a href="mailto:kumarsaurabhsingh00@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/saurabh-singh-35082b36a" target="_blank">LinkedIn</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Saurabh. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const elements = document.querySelectorAll("[data-animate]");
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect().top;
+        if(rect < triggerBottom) el.classList.add("active");
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
